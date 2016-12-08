@@ -5,3 +5,14 @@ is meant to help to troubleshoot the file of an external tables in an Oracle dat
 
 ToDo: add an call example and output
 
+# qwhat_is
+This function attempts to give a an in-depth picture of what is really behind an object name you find in a piece of SQL statement. Assuming we talk about a name which appears after the FROM clause. In the simplest case, it would be a table in the same schema where the SQL is supposed to be executed. But there many, many (almost infinitely) more possibilites:
+
+1. A view
+2. A synonym pointing to another view or table in the same schema 
+3. A synonym pointing to another view or table in another schema 
+
+qwhat_is currently goes as far as tackling the third case.
+
+ToDo: if the name points to a view, the function should determine if the view is dependent on only one object and recursivle find out what that object is.
+
